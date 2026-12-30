@@ -1,0 +1,202 @@
+.switch {
+	display: flex;
+	inline-size: 100%;
+	/* The same room above the switch, above the project filter and (the rail's own gap) below it. */
+	margin-block-start: var(--semantic-dimension-space-gap-small);
+
+	& > * {
+		flex: 1;
+	}
+}
+
+/* While the Inbox shows, the rail's other groups and Better interface's tree buttons step aside. They stay mounted. */
+[data-coding-rail]:has([data-inbox]) [data-coding-section]:not([data-coding-section="mark.inbox.list"]),
+[data-coding-rail]:has([data-inbox]) [data-fold-all] {
+	display: none;
+}
+
+/* In Tree view the list's section is empty and takes no room. */
+[data-coding-section="mark.inbox.list"]:empty {
+	display: none;
+}
+
+.filter {
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: 32px;
+	margin-block-start: var(--semantic-dimension-space-gap-small);
+	padding-inline: 8px;
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-canvas);
+	color: inherit;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.chevron {
+	display: flex;
+}
+
+/* The Inbox is as tall as the sidebar: Waiting scrolls, Working and Archived stay at its bottom. */
+[data-coding-rail-scroll]:has([data-inbox]) {
+	container-type: size;
+}
+
+[data-coding-rail]:has([data-inbox]) {
+	box-sizing: border-box;
+	block-size: 100cqb;
+
+	& [data-coding-browse],
+	& [data-coding-section="mark.inbox.list"] {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-block-size: 0;
+	}
+}
+
+.inbox {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-block-size: 0;
+
+	& > [data-inbox-group="waiting"] {
+		flex: 1;
+		min-block-size: 0;
+		overflow-y: auto;
+		scroll-padding-block-start: 40px;
+	}
+}
+
+.pinned {
+	flex: none;
+	max-block-size: 60cqb;
+	overflow-y: auto;
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.heading {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	inline-size: 100%;
+	padding: 6px 8px;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+
+	&[aria-expanded="false"] .chevron {
+		rotate: -90deg;
+	}
+}
+
+/* Waiting's heading stays while its rows scroll under it. */
+[data-inbox-group="waiting"] > .heading {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 3;
+	background: var(--semantic-color-background-canvas);
+}
+
+.count {
+	margin-inline-start: auto;
+	opacity: 0.6;
+	font-weight: 400;
+}
+
+/* Every session, in all three lists, has the same height and room around it. */
+.line {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-block-size: 40px;
+}
+
+.spacer {
+	flex: none;
+	inline-size: var(--semantic-dimension-size-small);
+}
+
+.row {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+/* The project leads the session's name in the row's own text, quieter than it. */
+[data-inbox-session] [data-coding-row-name]::before {
+	content: var(--inbox-project, none);
+	margin-inline-end: 0.5em;
+	opacity: 0.5;
+	font-weight: 400;
+}
+
+.project {
+	margin-inline-end: 0.5em;
+	opacity: 0.5;
+}
+
+.needsYou {
+	font-size: 0.8em;
+	font-weight: 600;
+}
+
+/* Archive shows with its row's hover or focus; always on a device without hover. */
+.act {
+	opacity: 0;
+}
+
+.line:is(:hover, :focus-within) .act,
+.act:focus-visible {
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.act {
+		opacity: 1;
+	}
+}
+
+.archived {
+	border: 0;
+	background: none;
+	color: inherit;
+	text-align: start;
+	font: var(--semantic-typography-ui-secondary);
+	flex: 1;
+	min-inline-size: 0;
+	/* Where a rail row's name starts. */
+	padding-inline: 14px 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+button.archived {
+	cursor: pointer;
+}
+
+.notice {
+	flex: 1;
+	min-inline-size: 0;
+	overflow: hidden;
+	opacity: 0.6;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.undo {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding-inline: 8px;
+}
+
+.note {
+	display: block;
+	padding: 2px 12px 6px;
+	opacity: 0.6;
+}

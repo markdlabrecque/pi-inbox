@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "mark.inbox",
+	"version": "0.1.0",
+	"title": "Inbox",
+	"description": "An Inbox view of the sidebar: every session under Waiting, Working or Archived.",
+	"icon": "inbox",
+	"requires": ["pi.coding", "pi.sessions", "pi.things"]
+}

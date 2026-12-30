@@ -1,0 +1,41 @@
+// The plugin's texts people read.
+import { inboxPlugin } from "./plugin.ts";
+
+export const messages = inboxPlugin.messages({
+	en: {
+		view: "Sidebar view",
+		tree: "Tree",
+		inbox: "Inbox",
+		project: "Project",
+		allProjects: "All projects",
+		waiting: "Waiting",
+		working: "Working",
+		archived: "Archived",
+		needsYou: "Needs you",
+		archiveNamed: (name: string) => `Archive ${name}`,
+		restoreNamed: (name: string) => `Restore ${name}`,
+		archivedNamed: (name: string) => `Archived ${name}`,
+		undo: "Undo",
+		more: "More",
+		none: "Nothing here",
+		notAvailable: "Not available",
+	},
+	de: {
+		view: "Ansicht der Seitenleiste",
+		tree: "Baum",
+		inbox: "Eingang",
+		project: "Projekt",
+		allProjects: "Alle Projekte",
+		waiting: "Wartet",
+		working: "Arbeitet",
+		archived: "Archiviert",
+		needsYou: "Braucht dich",
+		archiveNamed: (name: string) => `${name} archivieren`,
+		restoreNamed: (name: string) => `${name} wiederherstellen`,
+		archivedNamed: (name: string) => `${name} archiviert`,
+		undo: "Rückgängig",
+		more: "Mehr",
+		none: "Nichts hier",
+		notAvailable: "Nicht verfügbar",
+	},
+});
